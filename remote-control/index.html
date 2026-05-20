@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Music Remote</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h1>Music Remote</h1>
+
+    <div class="player-info">
+      <img id="artwork" src="" alt="Artwork" />
+
+      <h2 id="songTitle">
+        No Song Playing
+      </h2>
+
+      <p id="songArtist">
+        Unknown Artist
+      </p>
+    </div>
+
+    <div class="progress-container">
+      <span id="currentTime">
+        0:00
+      </span>
+
+      <input type="range" id="seekBar" min="0" max="100" value="0" />
+
+      <span id="duration">
+        0:00
+      </span>
+    </div>
+
+    <div class="buttons">
+      <button id="previousBtn">
+        ⏮ Previous
+      </button>
+
+      <button id="playBtn">
+        ▶ Play
+      </button>
+
+      <button id="pauseBtn">
+        ⏸ Pause
+      </button>
+
+      <button id="nextBtn">
+        ⏭ Next
+      </button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
