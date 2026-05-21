@@ -1,10 +1,10 @@
-const express = require('express');
+const express = require("express");
 
-const http = require('http');
+const http = require("http");
 
-const path = require('path');
+const path = require("path");
 
-const {Server} = require('socket.io');
+const { Server } = require("socket.io");
 
 const app = express();
 
@@ -12,57 +12,73 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
   cors: {
-    origin: '*',
+    origin: "*",
   },
 });
 
 /* ---------------- STATIC FILES ---------------- */
 
-app.use(express.static(path.join(__dirname, 'remote-control')));
+app.use(express.static(path.join(__dirname, "remote-control")));
 
 /* ---------------- SOCKET CONNECTION ---------------- */
 
-io.on('connection', socket => {
-  console.log('Device Connected : ', socket.id);
+io.on("connection", (socket) => {
+  console.log("Device Connected : ", socket.id);
 
-  socket.on('play', () => {
-    console.log('PLAY EVENT');
+  socket.on("play", () => {
+    console.log("PLAY EVENT");
 
-    io.emit('play');
+    io.emit("play");
   });
 
-  socket.on('pause', () => {
-    console.log('PAUSE EVENT');
+  socket.on("pause", () => {
+    console.log("PAUSE EVENT");
 
-    io.emit('pause');
+    io.emit("pause");
   });
 
-  socket.on('next', () => {
-    console.log('NEXT EVENT');
+  socket.on("next", () => {
+    console.log("NEXT EVENT");
 
-    io.emit('next');
+    io.emit("next");
   });
 
-  socket.on('previous', () => {
-    console.log('PREVIOUS EVENT');
+  socket.on("previous", () => {
+    console.log("PREVIOUS EVENT");
 
-    io.emit('previous');
+    io.emit("previous");
   });
 
-  socket.on('disconnect', () => {
-    console.log('Device Disconnected');
+  socket.on("disconnect", () => {
+    console.log("Device Disconnected");
   });
 
-  socket.on('player-data', data => {
-    console.log('PLAYER DATA : ', data.position);
+  socket.on("player-data", (data) => {
+    // console.log("PLAYER DATA : ", data.position);
 
-    socket.broadcast.emit('player-data', data);
+    socket.broadcast.emit("player-data", data);
   });
 
-  socket.on('seek', value => {
-    console.log('SERVER SEEK : ', value);
+  socket.on("seek", (value) => {
+    console.log("SERVER SEEK : ", value);
 
-    io.emit('seek', value);
+    io.emit("seek", value);
+  });
+
+  socket.on("volume", (value) => {
+    io.emit("volume", value);
+  });
+
+  socket.on("queue-data", (data) => {
+    console.log("QUEUE DATA : ", data);
+
+    io.emit("queue-data", data);
+  });
+
+  socket.on("play-index", (index) => {
+    console.log("PLAY INDEX : ", index);
+
+    io.emit("play-index", index);
   });
 });
 

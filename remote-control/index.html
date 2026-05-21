@@ -4,63 +4,162 @@
 <head>
   <meta charset="UTF-8" />
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0" />
 
-  <title>Music Remote</title>
+  <title>Rhythm Remote</title>
 
-  <link rel="stylesheet" href="style.css" />
+  <link
+    rel="stylesheet"
+    href="style.css" />
 </head>
 
 <body>
-  <div class="container">
-    <h1>Music Remote</h1>
 
-    <div class="player-info">
-      <img id="artwork" src="" alt="Artwork" />
+  <div class="app-container">
 
-      <h2 id="songTitle">
-        No Song Playing
-      </h2>
+    <!-- ================= TOP CONTAINER ================= -->
 
-      <p id="songArtist">
-        Unknown Artist
-      </p>
+    <div class="top-container">
+
+      <div class="brand-section">
+
+        <h1>
+          Rhythm Remote Music
+        </h1>
+
+      </div>
+
+      <div class="connection-badge">
+        Connected
+      </div>
+
     </div>
 
-    <div class="progress-container">
-      <span id="currentTime">
-        0:00
-      </span>
+    <!-- ================= MID CONTAINER ================= -->
 
-      <input type="range" id="seekBar" min="0" max="100" value="0" />
+    <div class="mid-container">
 
-      <span id="duration">
-        0:00
-      </span>
+      <!-- LEFT -->
+
+      <div class="artwork-section">
+
+        <img
+          id="artwork"
+          src=""
+          alt="Artwork" />
+
+        <div class="song-info">
+
+          <h2 id="songTitle">
+            No Song Playing
+          </h2>
+
+          <p id="songArtist">
+            Unknown Artist
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+
+      <div class="queue-section">
+
+        <div class="queue-header">
+          Queue
+        </div>
+
+        <div
+          id="queueList"
+          class="queue-list">
+        </div>
+
+      </div>
+
     </div>
 
-    <div class="buttons">
-      <button id="previousBtn">
-        ⏮ Previous
-      </button>
+    <!-- ================= BOTTOM CONTAINER ================= -->
 
-      <button id="playBtn">
-        ▶ Play
-      </button>
+    <div class="bottom-container">
 
-      <button id="pauseBtn">
-        ⏸ Pause
-      </button>
+      <!-- SEEK -->
 
-      <button id="nextBtn">
-        ⏭ Next
-      </button>
+      <div class="seek-container">
+
+        <span id="currentTime">
+          0:00
+        </span>
+
+        <input
+          type="range"
+          id="seekBar"
+          min="0"
+          max="100"
+          value="0" />
+
+        <span id="duration">
+          0:00
+        </span>
+
+      </div>
+
+      <!-- CONTROLS -->
+
+      <div class="controls-row">
+
+        <!-- LEFT -->
+
+        <div class="controls-section">
+
+          <button id="previousBtn">
+            ⏮
+          </button>
+
+          <button id="playBtn">
+            ▶
+          </button>
+
+          <button id="pauseBtn">
+            ⏸
+          </button>
+
+          <button id="nextBtn">
+            ⏭
+          </button>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="volume-section">
+
+          <span>🔉</span>
+
+          <input
+            type="range"
+            id="volumeBar"
+            min="0"
+            max="1"
+            step="0.01"
+            value="1" />
+
+          <span>🔊</span>
+
+        </div>
+
+      </div>
+
     </div>
+
   </div>
 
   <script src="/socket.io/socket.io.js"></script>
 
   <script src="script.js"></script>
+
 </body>
 
 </html>
